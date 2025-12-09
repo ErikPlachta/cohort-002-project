@@ -16,7 +16,7 @@ type Email = {
 
 function EmailCard({ email }: { email: Email }) {
   const [expanded, setExpanded] = useState(false);
-
+  // console.log("score", (email as any).score);
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return new Intl.DateTimeFormat("en-US", {
@@ -33,6 +33,11 @@ function EmailCard({ email }: { email: Email }) {
       <div className="flex items-start gap-3">
         <div className="mt-0.5 p-1.5 rounded-full bg-primary/10">
           <MailIcon className="h-4 w-4 text-primary" />
+        </div>
+        <div className="relative mb-auto mt-[-5px] flex items-center justify-center">
+          <span className="absolute flex justify-center items-center bg-primary/10 text-primary text-[8px] px-2 py-0.5 rounded-full">
+            {Math.round((email as any).score ?? 0)}
+          </span>
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-4 mb-1">
