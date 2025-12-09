@@ -43,7 +43,9 @@ async function ensureDataDirectory(): Promise<void> {
 }
 
 /**
- * Load all chats from the JSON file
+ * Load all chats from the JSON file.
+ *
+ * @todo update to support a database later
  */
 export async function loadChats(): Promise<DB.Chat[]> {
   try {

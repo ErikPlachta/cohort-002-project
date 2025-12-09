@@ -52,6 +52,7 @@ export const Chat = (props: { chat: DB.Chat | null }) => {
   const chatIdFromSearchParams = searchParams.get("chatId");
 
   const chatIdInUse = chatIdFromSearchParams || backupChatId;
+  // This useChat hook manages chat state and persistence
   const { messages, sendMessage, status, regenerate } = useChat<MyMessage>({
     id: chatIdInUse,
     messages: props.chat?.messages || [],

@@ -1,3 +1,5 @@
+// This api route handles generating chat titles, appending messages, and persisting data
+
 import {
   appendToChatMessages,
   createChat,
@@ -90,8 +92,10 @@ export async function POST(req: Request) {
         await appendToChatMessages(chatId, [mostRecentMessage]);
       }
 
+      // This is where the LLM generates responses and writes them to the UI message stream.
+      // Currently using Gemini 2.5 Flash, but you can switch models here.
       const result = streamText({
-        model: google("gemini-2.5-flash-lite"),
+        model: google("gemini-2.5-flash-lite"), // TODO: Update to use .env variable
         messages: convertToModelMessages(messages),
       });
 
